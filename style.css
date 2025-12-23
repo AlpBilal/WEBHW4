@@ -36,3 +36,16 @@ button.delete-btn {
 button.delete-btn:hover {
     background-color: #a71d2a;
 }
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.task.completed span {
+    text-decoration: line-through;
+    color: #888;
+}
