@@ -52,10 +52,18 @@ function renderTasks() {
 
         const toggleBtn = document.createElement('button');
         toggleBtn.textContent = task.completed ? "Undo" : "Done";
+        toggleBtn.addEventListener('click', () => {
+            taskManager.toggleTask(task.id);
+            renderTasks();
+        });
 
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = "Delete";
         deleteBtn.classList.add('delete-btn');
+        deleteBtn.addEventListener('click', () => {
+            taskManager.removeTask(task.id);
+            renderTasks();
+        });
 
         btnContainer.appendChild(toggleBtn);
         btnContainer.appendChild(deleteBtn);
